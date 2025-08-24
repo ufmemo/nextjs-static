@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Static Blog Example (with SQLite SSG)
+
+This project demonstrates how to use Next.js static site generation (SSG) with a SQLite database as a content source. All blog pages are generated at build time, so no database is needed at runtime.
+
+## Features
+
+- 5 blog posts, content stored in SQLite (`blog.db`)
+- Blog index and post pages are statically generated at build time
+- No API routes or runtime database access
 
 ## Getting Started
 
-First, run the development server:
+## Getting Started
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. **Install dependencies:**
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```bash
+   npm install
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. **Seed the SQLite database:**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm run seed
+   # or manually: node lib/seed.js
+   ```
 
-## Learn More
+3. **Run the development server:**
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm run dev
+   # or yarn dev / pnpm dev / bun dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Open [http://localhost:3000/blog](http://localhost:3000/blog) to view the blog index.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
+
+- Blog index: `app/blog/page.tsx`
+- Blog post pages: `app/blog/[slug]/page.tsx`
+- SQLite access: `lib/db.ts`
+- Seed script: `lib/seed.js`
+- Styles: `app/globals.css`
+
+## How It Works
+
+- At build time, Next.js reads blog post data from SQLite and generates static HTML for all blog pages.
+- No database or server is needed at runtime—everything is pre-rendered.
+- To add a new post, insert a row in `blog.db` and rebuild the site.
+
+## Learning Notes
+
+- See code comments in `app/blog/` and `lib/db.ts` for SSG and data flow explanations.
+- This project is ideal for React devs learning Next.js SSG and data integration.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To deploy, ensure `blog.db` is present at build time. See [Next.js deployment docs](https://nextjs.org/docs/app/building-your-application/deploying).
