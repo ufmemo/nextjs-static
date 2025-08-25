@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  drizzle-gateway:
+    image: ghcr.io/drizzle-team/gateway:latest
+    container_name: drizzle-gateway
+    restart: always
+    ports:
+      - "4983:4983"
+    environment:
+      - PORT=4983
+      - STORE_PATH=/app
+    volumes:
+      - drizzle-gateway:/app
+      - ./blog.db:/app/blog.db
+volumes:
+  drizzle-gateway:
+    driver: local
+# http://localhost:4983/

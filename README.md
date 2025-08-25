@@ -53,6 +53,30 @@ This project demonstrates how to use Next.js static site generation (SSG) with a
 - See code comments in `app/blog/` and `lib/db.ts` for SSG and data flow explanations.
 - This project is ideal for React devs learning Next.js SSG and data integration.
 
+## Drizzle Gateway (Docker)
+
+To manage your SQLite database visually, you can run Drizzle Gateway locally using Docker:
+
+1. **Start Drizzle Gateway:**
+
+```bash
+docker-compose up -d
+```
+
+2. **Access the UI:**
+
+Open [http://localhost:4983](http://localhost:4983) in your browser.
+
+3. **Default Credentials:**
+
+- The master password is set in `docker-compose.yml` as `MASTERPASS`. Change it for security!
+
+4. **Persistent Data:**
+
+- The Gateway stores its config in a Docker volume (`drizzle-gateway`).
+
+---
+
 ## Deploy on Vercel
 
 To deploy, ensure `blog.db` is present at build time. See [Next.js deployment docs](https://nextjs.org/docs/app/building-your-application/deploying).

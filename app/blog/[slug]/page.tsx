@@ -38,7 +38,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-gray-100">
         {post.title}
       </h1>
-      <p className="text-gray-500 text-sm mb-6">{post.date}</p>
+      <p className="text-gray-500 text-sm mb-6">{post.createdAt}</p>
       <article className="prose prose-neutral dark:prose-invert mb-8">
         {post.content}
       </article>

@@ -36,7 +36,9 @@ export default function BlogIndex() {
             >
               {post.title}
             </Link>
-            <span className="ml-2 text-gray-400 text-sm">({post.date})</span>
+            <span className="ml-2 text-gray-400 text-sm">
+              ({post.createdAt})
+            </span>
           </li>
         ))}
       </ul>
